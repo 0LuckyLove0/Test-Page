@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>影石创新研究院 | Insta360 Research</title>
+    <style>
+        :root {
+            --primary-color: #FDD835; /* Insta360 Yellow */
+            --text-color: #333;
+            --bg-color: #fff;
+            --dark-bg: #1a1a1a;
+            --light-gray: #f5f5f5;
+            --accent-blue: #2196F3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Header & Nav */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo span {
+            color: #000;
+        }
+
+        .logo-dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .btn-cta {
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(253, 216, 53, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #fff;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(33, 150, 243, 0.1) 0%, transparent 50%);
+            animation: pulse 4s infinite;
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 800px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+        }
+
+        /* Features/Research Areas */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Stats */
+        .stats-section {
+            background-color: var(--light-gray);
+            padding: 6rem 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-weight: 600;
+            color: #555;
+        }
+
+        /* Image Showcase */
+        .showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            background: #000;
+            color: #fff;
+        }
+
+        .showcase-text {
+            padding: 4rem;
+        }
+
+        .showcase-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .showcase-text p {
+            color: #ccc;
+            margin-bottom: 2rem;
+        }
+
+        .showcase-img {
+            background: url('https://source.unsplash.com/random/800x600/?technology,camera') center/cover;
+            height: 100%;
+            min-height: 500px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            color: #fff;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .showcase { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <span class="logo-dot"></span>
+                <span>Insta360 Research</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#areas">研究领域</a></li>
+                <li><a href="#publications">学术成果</a></li>
+                <li><a href="#careers">加入我们</a></li>
+            </ul>
+            <a href="#contact" class="btn-cta">联系我们</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>探索影像的边界<br>定义未来的视觉</h1>
+            <p>我们致力于计算机视觉、计算摄影与人工智能的前沿探索，<br>让每个人都能更好地记录和分享生活。</p>
+            <a href="#areas" class="btn-cta" style="background: #fff; color: #000;">了解我们的研究</a>
+        </div>
+    </section>
+
+    <!-- Intro/About -->
+    <section id="about" class="section">
+        <div class="section-header">
+            <h2>我们的使命</h2>
+            <p>Insta360 影石研究院汇聚全球顶尖人才，专注于解决影像技术中的核心难题，从全景拼接、防抖算法到 AI 影像处理，不断突破技术天花板。</p>
+        </div>
+    </section>
+
+    <!-- Research Areas -->
+    <section id="areas" class="section" style="background: #f9f9f9;">
+        <div class="section-header">
+            <h2>核心研究领域</h2>
+            <p>深耕底层技术，赋能产品创新</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">👁️</div>
+                <h3>计算机视觉</h3>
+                <p>包括SLAM（即时定位与地图构建）、三维重建、目标检测与跟踪等技术，赋予相机感知环境的能力。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>计算摄影</h3>
+                <p>突破光学物理限制，通过算法实现超级夜景、HDR、FlowState 防抖等增强画质与稳定性的功能。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <h3>生成式 AI</h3>
+                <p>利用 AIGC 技术进行图像生成、修复、风格迁移，以及视频内容的智能剪辑与特效生成。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📷</div>
+                <h3>全景影像处理</h3>
+                <p>业界领先的光流拼接算法、隐形自拍杆技术，以及多目摄像头的色彩一致性校正。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>200+</h3>
+                <p>研发专利</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>顶会论文发表</p>
+            </div>
+            <div class="stat-item">
+                <h3>TOP 1</h3>
+                <p>全景相机市场份额</p>
+            </div>
+            <div class="stat-item">
+                <h3>Global</h3>
+                <p>全球化研发团队</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase / Culture -->
+    <section class="showcase">
+        <div class="showcase-text">
+            <h2>不仅是代码，更是艺术</h2>
+            <p>在影石研究院，我们将严谨的算法与极致的用户体验结合。每一行代码，都在为用户创造更惊艳的视觉时刻。我们鼓励创新、包容失败，提供自由的技术探索氛围。</p>
+            <a href="#" style="color: var(--primary-color); font-weight: bold;">查看生活在影石 &rarr;</a>
+        </div>
+        <div class="showcase-img" style="background-color: #333;">
+            <!-- Placeholder for image, using a solid color for simplicity in this generated file if external images fail -->
+            <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#555;">
+                [团队/实验室照片]
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Insta360 Research</h4>
+                <p style="color: #aaa; font-size: 0.9rem;">Think bold. Keep moving.</p>
+            </div>
+            <div class="footer-col">
+                <h4>研究</h4>
+                <ul>
+                    <li><a href="#">发表论文</a></li>
+                    <li><a href="#">开源项目</a></li>
+                    <li><a href="#">技术博客</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关于</h4>
+                <ul>
+                    <li><a href="#">团队介绍</a></li>
+                    <li><a href="#">加入我们</a></li>
+                    <li><a href="#">联系方式</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关注我们</h4>
+                <ul>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">WeChat</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023-2024 Insta360 Research. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll effect for navbar
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Simple fade-in on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+
